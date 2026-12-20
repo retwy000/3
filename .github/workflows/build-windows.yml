@@ -1,0 +1,19 @@
+name: Build Windows VST3
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get JUCE
+        run: git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git JUCE
+      - name: Configure
+        run: cmake -B build -S . -G "Visual Studio 17 2022" -A x64
+      - name: Build
+        run: cmake --build build --config Release --target IndieTone_VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IndieTone-VST3-Windows
+          path: build/IndieTone_artefacts/Release/VST3/IndieTone.vst3
